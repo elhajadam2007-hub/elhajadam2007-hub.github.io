@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam El Haj portfolio</title>
+<meta name="claude:search" content="Personal engineering portfolio of an electrical engineering co-op student focused on power systems and protection. It features an Arduino battery under-voltage load-shedding project with photos, a discharge test graph and a demo, plus other embedded projects, skills and contact links. Steel-grey and black control-panel look with a red alarm accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#22272b);--ink:light-dark(#111417,#e9edf0);--mute:light-dark(#4a535b,#a3adb5);--line:light-dark(#b9c2c9,#343b41);--red:#e8251a;--dark:#111417}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid currentColor}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:"Inter Tight",sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;color:#d5dbe0;font-size:15px}
+nav a:hover{color:#fff}
+</style>
+<nav><div class="wrap"><b>Adam El Haj</b><a href="#project">Project</a><a href="#more">More work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{background:var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,52px);margin:10px 0 18px}
+.hero p{max-width:60ch;color:var(--mute);font-size:17px;margin:0 0 24px}
+.tag{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.shot{position:relative;background:var(--dark);border-radius:10px;overflow:hidden;border:6px solid var(--dark)}
+.shot img{width:100%;aspect-ratio:4/4.4;object-fit:cover}
+.shot span{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(17,20,23,.85);color:#fff;font-size:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <span class="tag"><i></i>Seeking a Summer 2027 power systems co-op</span>
+    <h1>Electrical engineering student building protection systems</h1>
+    <p>I'm an Electrical Engineering (Co-op) student at Toronto Metropolitan University. I build hardware that applies power-system protection ideas, such as trip setpoints, time delays, lockout and load shedding, and I test it against logged data.</p>
+    <div class="cta">
+      <a class="btn red" href="https://github.com/elhajadam2007-hub/battery-load-shedding">See the project on GitHub</a>
+      <a class="btn" href="#contact">Contact me</a>
+    </div>
+  </div>
+  <figure class="shot" style="margin:0"><img src="img/lockout_lcd_closeup.jpg" alt="LCD reading SHED 2 - LOCKOUT with the red alarm LED lit"><span>Stage 2 trip: loads shed, system locked out</span></figure>
+</div></header>
+
+<style>
+.proj{background:var(--dark);color:#fff}
+.proj .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:22px}
+.proj p{color:#c3cbd2;margin:0 0 14px;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#2b3136;border-radius:8px;overflow:hidden;align-self:start}
+.stats div{background:#1b1f23;padding:18px}
+.stats b{display:block;font:700 clamp(28px,3.6vw,40px)/1 "Inter Tight",sans-serif;color:#fff}
+.stats b.r{color:var(--red)}
+.stats small{color:#a3adb5;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
+.steps div{border-top:3px solid #4a535b;padding-top:12px}
+.steps div.on{border-color:var(--red)}
+.steps h3{font-size:18px;margin-bottom:6px}
+.steps p{font-size:15px;margin:0}
+@media(max-width:760px){.proj .lead{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band proj" id="project"><div class="wrap">
+  <h2>DC battery monitoring and two-stage load shedding</h2>
+  <div class="lead">
+    <div>
+      <p>An Arduino-based protection system for a 9 V battery. A 3:1 resistor divider feeds the 10-bit ADC; the controller estimates state of charge from a voltage lookup table and sheds load in two stages as the voltage falls: an LED load first, then a relay-switched fan motor.</p>
+      <p>Like an under-voltage relay, each stage only trips after the voltage stays below its setpoint for 3 seconds. After a trip, the loads stay locked out, and the operator reset is refused until the voltage has recovered.</p>
+      <p>Built with an ELEGOO UNO R3 kit, C++ (Arduino), a PN2222 relay driver with flyback diodes, a 16×2 LCD, a buzzer and an alarm LED.</p>
+    </div>
+    <div class="stats">
+      <div><b class="r">±0.01 V</b><small>both stages tripped within this of their setpoints</small></div>
+      <div><b>2 stages</b><small>LED load at 7.5 V, motor at 7.0 V</small></div>
+      <div><b>16.6 min</b><small>logged discharge test to the stage 2 trip</small></div>
+      <div><b>0.7 V</b><small>battery recovery after shedding, held off by the lockout</small></div>
+    </div>
+  </div>
+  <div class="steps">
+    <div><h3>Normal</h3><p>All loads on. Voltage, SoC and status on the LCD.</p></div>
+    <div class="on"><h3>Stage 1 · 7.5 V</h3><p>LED load shed. 2 beeps, red alarm on.</p></div>
+    <div class="on"><h3>Stage 2 · 7.0 V</h3><p>Relay opens and the fan stops. 3 beeps.</p></div>
+    <div><h3>Supervised reset</h3><p>Loads return only if the voltage has recovered.</p></div>
+  </div>
+</div></section>
+
+<style>
+.res{background:var(--bg)}
+.res .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
+.card{background:var(--panel);border-radius:10px;padding:clamp(14px,2vw,22px);border:1px solid var(--line)}
+.card img{border-radius:6px}
+.cap{font-size:14px;color:var(--mute);margin:10px 0 0}
+.res ol{margin:0;padding-left:20px}
+.res li{margin-bottom:12px}
+.res li b{display:block}
+</style>
+<section class="band res"><div class="wrap">
+  <h2>The test: battery discharge under load</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="img/discharge_graph.png" alt="Battery voltage over 19 minutes, tripping stage 1 at 7.49 V and stage 2 at 6.99 V, then recovering to 7.68 V">
+      <p class="cap">Logged every 10 s over serial, plus an instant entry at each trip. Raw data is in the GitHub repository.</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:20px;margin-bottom:14px">Problems solved during the build</h3>
+      <ol>
+        <li><b>Relay chatter</b>Automatic restore re-energized the fan every time the battery recovered. Fixed with lockout and a supervised reset.</li>
+        <li><b>Motor noise on the LCD</b>Confirmed by unplugging the motor. Fixed with a flyback diode and re-initializing the display every second.</li>
+        <li><b>Supply collapse bypassed the lockout</b>A sagging battery read as "unplugged". Loss of supply now counts as a trip.</li>
+        <li><b>False reading with no battery</b>USB back-feeds the VIN pin. Added a no-battery threshold and message.</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.gal{background:var(--panel)}
+.gal .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.gal figure{margin:0}
+.gal img{border-radius:8px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:760px){.gal .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band gal"><div class="wrap">
+  <h2>Build photos and demo</h2>
+  <div class="row">
+    <figure><img src="img/reset_and_restore.gif" alt="Animated demo of an operator reset restoring the loads"><figcaption>Operator reset restoring the loads</figcaption></figure>
+    <figure><img src="img/overview_shed2_lockout.jpg" alt="Full breadboard setup in stage 2 lockout"><figcaption>Full setup in stage 2 lockout</figcaption></figure>
+    <figure><img src="img/no_battery_trip.jpg" alt="LCD showing NO BATTERY, CHECK SUPPLY"><figcaption>Loss-of-supply trip</figcaption></figure>
+    <figure><img src="img/lcd_motor_noise.jpg" alt="LCD showing garbled characters from motor noise"><figcaption>Motor noise corrupting the LCD, before the fix</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.more{background:var(--bg)}
+.more .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.more h3{font-size:19px;margin-bottom:4px}
+.more .sub{font-size:14px;color:var(--mute);margin:0 0 10px}
+.more p{margin:0;font-size:15px}
+.next{margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--dark);color:#fff;border-radius:10px;padding:16px 20px}
+.next b{color:var(--red)}
+@media(max-width:860px){.more .row{grid-template-columns:1fr}}
+</style>
+<section class="band more" id="more"><div class="wrap">
+  <h2>More projects</h2>
+  <div class="row">
+    <div class="card"><h3>Over-temperature protection</h3><p class="sub">Arduino, C/C++ · 2026</p><p>Thermal protection that de-energizes a relay-switched load above a setpoint, modelled on protective relay trip logic: adjustable setpoint, 2 °C hysteresis, alarm and manual lockout/reset.</p></div>
+    <div class="card"><h3>Non-blocking multi-sensor monitor</h3><p class="sub">Arduino, C/C++ · 2026</p><p>Custom DHT11 driver with microsecond pulse timing and checksum validation, and an event-driven state machine on millis() scheduling with IR remote mode changes.</p></div>
+    <div class="card"><h3>Bare-metal 7-segment driver</h3><p class="sub">ATmega328P, Embedded C · 2026</p><p>Interrupt-driven 4-digit display through a 74HC595 shift register using direct register access, multiplexed from a hardware timer at about 1 kHz.</p></div>
+  </div>
+  <div class="next"><b>Up next</b><span>An overcurrent relay with an IEC inverse-time curve and auto-reclosing, tested against the theoretical trip curve.</span></div>
+</div></section>
+
+<style>
+.sk{background:var(--panel)}
+.sk .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:22px}
+.sk h3{font-size:17px;margin-bottom:8px}
+.sk ul{margin:0;padding:0;list-style:none;font-size:15px}
+.sk li{padding:6px 0;border-bottom:1px solid var(--line)}
+@media(max-width:860px){.sk .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band sk" id="skills"><div class="wrap">
+  <h2>Skills and coursework</h2>
+  <div class="row">
+    <div><h3>Power and protection</h3><ul><li>Trip logic and setpoints</li><li>Hysteresis and time delays</li><li>Lockout and reset schemes</li><li>Under-voltage load shedding</li><li>State-of-charge estimation</li></ul></div>
+    <div><h3>Programming</h3><ul><li>C and C++ (Arduino)</li><li>Embedded C, direct register access</li><li>Java</li></ul></div>
+    <div><h3>Hardware and lab</h3><ul><li>Arduino, ATmega328P</li><li>Relays, transistor drivers</li><li>ADC sensing, voltage dividers</li><li>Multimeter, oscilloscope, DC supply</li><li>Breadboarding, soldering</li></ul></div>
+    <div><h3>Coursework</h3><ul><li>Electric Circuit Analysis (ELE 202)</li><li>Electric Networks (ELE 302)</li><li>Digital Systems (COE 328)</li><li>Software Systems (COE 318)</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--dark);color:#fff}
+footer .wrap{display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+footer h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+footer p{color:#c3cbd2;margin:0}
+footer .cta a{color:#fff}
+</style>
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2>Let's talk</h2><p>Electrical Engineering (Co-op), Toronto Metropolitan University · Expected April 2030</p><p>elhajadam2007@gmail.com</p></div>
+  <div class="cta">
+    <a class="btn red" href="mailto:elhajadam2007@gmail.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/adam-el-haj-166504349">LinkedIn</a>
+    <a class="btn" href="https://github.com/elhajadam2007-hub">GitHub</a>
+  </div>
+</div></footer>
+
+</body>
+</html>
